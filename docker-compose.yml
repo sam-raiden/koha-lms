@@ -34,7 +34,7 @@ services:
             start_period: "2m"
             start_interval: "2s"
     apache2:
-        image: registry.gitlab.com/koha-community/docker/koha-docker/koha:${KOHA_VERSION:-stable}
+        image: registry.gitlab.com/koha-community/docker/koha-docker:${KOHA_VERSION:-24.05}
         restart: always
         env_file:
             - .env
@@ -58,7 +58,7 @@ services:
             - "8080:8080"
             - "8081:8081"
     cron:
-        image: registry.gitlab.com/koha-community/docker/koha-docker/koha:${KOHA_VERSION:-stable}
+        image: registry.gitlab.com/koha-community/docker/koha-docker:${KOHA_VERSION:-24.05}
         restart: always
         env_file:
             - .env
@@ -74,7 +74,7 @@ services:
         networks:
             kohanet:
     koha:
-        image: registry.gitlab.com/koha-community/docker/koha-docker/koha:${KOHA_VERSION:-stable}
+        image: registry.gitlab.com/koha-community/docker/koha-docker:${KOHA_VERSION:-24.05}
         depends_on:
             db:
                 condition: service_started
